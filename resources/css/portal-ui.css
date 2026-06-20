@@ -1,0 +1,47 @@
+@import 'tailwindcss' reference;
+@import 'datatables.net-dt/css/dataTables.dataTables.min.css';
+@import 'sweetalert2/dist/sweetalert2.min.css';
+
+.portal-shell input:focus,
+.portal-shell select:focus,
+.portal-shell textarea:focus {
+    border-color: #10b981;
+    outline-color: #10b981;
+}
+
+.portal-shell table.dataTable thead th {
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #64748b;
+}
+
+.dark .portal-shell table.dataTable thead th {
+    border-color: #334155;
+    background: #1e293b;
+    color: #94a3b8;
+}
+
+.portal-shell .dataTables_wrapper .dataTables_filter input,
+.portal-shell .dataTables_wrapper .dataTables_length select {
+    border-radius: 0.5rem;
+    border: 1px solid #cbd5e1;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.875rem;
+}
+
+.dark .portal-shell .dataTables_wrapper .dataTables_filter input,
+.dark .portal-shell .dataTables_wrapper .dataTables_length select {
+    border-color: #475569;
+    background: #1e293b;
+    color: #f1f5f9;
+}
+
+.portal-shell .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #059669 !important;
+    border-color: #059669 !important;
+    color: #fff !important;
+}

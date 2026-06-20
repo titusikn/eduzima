@@ -1,0 +1,232 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "School Management Mobile API",
+    "version": "1.0.0",
+    "description": "REST API for school mobile applications. Authenticate with Sanctum bearer tokens."
+  },
+  "servers": [
+    {
+      "url": "/api/mobile/v1",
+      "description": "Version 1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Sanctum"
+      }
+    }
+  },
+  "security": [{ "bearerAuth": [] }],
+  "paths": {
+    "/docs": {
+      "get": {
+        "summary": "OpenAPI documentation",
+        "tags": ["Documentation"],
+        "security": []
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "summary": "Login and receive API token",
+        "tags": ["Authentication"],
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["email", "password"],
+                "properties": {
+                  "email": { "type": "string", "format": "email" },
+                  "password": { "type": "string" },
+                  "device_name": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "summary": "Current authenticated user",
+        "tags": ["Authentication"]
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "summary": "Revoke current token",
+        "tags": ["Authentication"]
+      }
+    },
+    "/student/dashboard": {
+      "get": {
+        "summary": "Student dashboard overview",
+        "tags": ["Student"]
+      }
+    },
+    "/student/profile": {
+      "get": {
+        "summary": "Student profile",
+        "tags": ["Student"]
+      }
+    },
+    "/student/attendance": {
+      "get": {
+        "summary": "Student attendance records",
+        "tags": ["Student"],
+        "parameters": [
+          { "name": "from", "in": "query", "schema": { "type": "string", "format": "date" } },
+          { "name": "to", "in": "query", "schema": { "type": "string", "format": "date" } }
+        ]
+      }
+    },
+    "/parent/dashboard": {
+      "get": {
+        "summary": "Parent dashboard overview",
+        "tags": ["Parent"]
+      }
+    },
+    "/parent/children": {
+      "get": {
+        "summary": "List linked children",
+        "tags": ["Parent"]
+      }
+    },
+    "/parent/children/{studentUuid}": {
+      "get": {
+        "summary": "Child profile",
+        "tags": ["Parent"]
+      }
+    },
+    "/parent/children/{studentUuid}/attendance": {
+      "get": {
+        "summary": "Child attendance",
+        "tags": ["Parent"]
+      }
+    },
+    "/parent/fees": {
+      "get": {
+        "summary": "Fees for all children",
+        "tags": ["Parent"]
+      }
+    },
+    "/teacher/dashboard": {
+      "get": {
+        "summary": "Teacher dashboard overview",
+        "tags": ["Teacher"]
+      }
+    },
+    "/teacher/classes": {
+      "get": {
+        "summary": "Assigned classes and arms",
+        "tags": ["Teacher"]
+      }
+    },
+    "/teacher/students": {
+      "get": {
+        "summary": "Students in form-master classes",
+        "tags": ["Teacher"],
+        "parameters": [
+          { "name": "search", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string" } }
+        ]
+      }
+    },
+    "/accountant/dashboard": {
+      "get": {
+        "summary": "Finance overview",
+        "tags": ["Accountant"]
+      }
+    },
+    "/accountant/fees": {
+      "get": {
+        "summary": "Paginated school fees",
+        "tags": ["Accountant"]
+      }
+    },
+    "/accountant/fees/{feeUuid}": {
+      "get": {
+        "summary": "Fee detail with payments",
+        "tags": ["Accountant"]
+      }
+    },
+    "/accountant/payments": {
+      "get": {
+        "summary": "Recent payments",
+        "tags": ["Accountant"]
+      }
+    },
+    "/results/classes": {
+      "get": {
+        "summary": "Class history for result lookup",
+        "tags": ["Results"],
+        "parameters": [
+          { "name": "student_uuid", "in": "query", "schema": { "type": "string", "format": "uuid" }, "description": "Required for parent accounts" }
+        ]
+      }
+    },
+    "/results": {
+      "get": {
+        "summary": "Published result sheets for a class",
+        "tags": ["Results"],
+        "parameters": [
+          { "name": "section_id", "in": "query", "required": true, "schema": { "type": "integer" } },
+          { "name": "student_uuid", "in": "query", "schema": { "type": "string", "format": "uuid" } }
+        ]
+      }
+    },
+    "/results/{batchUuid}": {
+      "get": {
+        "summary": "Full result report card",
+        "tags": ["Results"],
+        "parameters": [
+          { "name": "student_uuid", "in": "query", "schema": { "type": "string", "format": "uuid" } }
+        ]
+      }
+    },
+    "/notifications": {
+      "get": {
+        "summary": "Paginated notifications",
+        "tags": ["Notifications"],
+        "parameters": [
+          { "name": "unread_only", "in": "query", "schema": { "type": "boolean" } },
+          { "name": "per_page", "in": "query", "schema": { "type": "integer" } }
+        ]
+      }
+    },
+    "/notifications/unread-count": {
+      "get": {
+        "summary": "Unread notification count",
+        "tags": ["Notifications"]
+      }
+    },
+    "/notifications/{id}/read": {
+      "post": {
+        "summary": "Mark one notification as read",
+        "tags": ["Notifications"]
+      }
+    },
+    "/notifications/read-all": {
+      "post": {
+        "summary": "Mark all notifications as read",
+        "tags": ["Notifications"]
+      }
+    }
+  },
+  "tags": [
+    { "name": "Documentation" },
+    { "name": "Authentication" },
+    { "name": "Student" },
+    { "name": "Parent" },
+    { "name": "Teacher" },
+    { "name": "Accountant" },
+    { "name": "Results" },
+    { "name": "Notifications" }
+  ]
+}
